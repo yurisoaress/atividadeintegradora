@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integração com API do ChatGPT</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 16px; }
+        h1 { color: #1f2937; }
+        form { display: flex; flex-direction: column; gap: 12px; }
+        textarea { min-height: 140px; padding: 12px; font-size: 16px; }
+        button { width: 180px; padding: 10px; cursor: pointer; }
+        .box { margin-top: 24px; padding: 16px; border-radius: 8px; }
+        .answer { background: #eefbf3; border: 1px solid #84cc16; }
+        .error { background: #fff1f2; border: 1px solid #fb7185; }
+    </style>
+</head>
+<body>
+    <h1>Simulando um Ciclo de Integração Contínua</h1>
+    <p>Digite um prompt, envie para a API e visualize a resposta recebida.</p>
+
+    <form method="post">
+        <label for="prompt"><strong>Prompt</strong></label>
+        <textarea id="prompt" name="prompt" placeholder="Ex.: Explique o que é SOLID em poucas palavras.">{{ prompt }}</textarea>
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if answer %}
+    <div class="box answer">
+        <strong>Resposta da API:</strong>
+        <p>{{ answer }}</p>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="box error">
+        <strong>Erro:</strong>
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>

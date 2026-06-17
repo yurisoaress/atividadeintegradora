@@ -1,0 +1,9 @@
+git init
+git add .
+git commit -m "feat: estrutura inicial do projeto"
+git commit -m "feat: integra interface com API da OpenAI"
+git commit -m "test: adiciona testes unitarios de envio e recebimento"
+git commit -m "ci: configura pipeline no GitHub Actions"
+git branch -M main
+git remote add origin https://github.com/yurisoaress/atividadeintegradora.git
+git push -u origin main
